@@ -1,0 +1,43 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Retro Japanese Blog</title>
+    <link rel="stylesheet" href="{% static 'blog/style.css' %}">
+</head>
+<body>
+   <header>
+    <h1>🌸 レトロブログ 🌸</h1>
+    <nav>
+        <ul>
+            <li><a href="{% url 'index' %}">ホーム (Home)</a></li>
+            <li><a href="{% url 'posts' %}">投稿 (Posts)</a></li>
+            <li><a href="{% url 'about' %}">情報 (About)</a></li>
+        </ul>
+    </nav>
+</header>
+
+
+    <main>
+        <section class="intro">
+            <h2>こんにちは (Konnichiwa) 👋</h2>
+            <p>Welcome to my retro-styled Japanese blog. Enjoy reading my posts!</p>
+        </section>
+
+        <section class="posts">
+            {% for post in posts %}
+                <article class="post-card">
+                    <h3>{{ post.title }}</h3>
+                    <p>{{ post.content|slice:":150" }}...</p>
+                    <a href="{% url 'post_detail' post.slug %}" class="read-more">Read More →</a>
+                </article>
+            {% endfor %}
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2025 My Retro Blog ✨</p>
+    </footer>
+</body>
+</html>

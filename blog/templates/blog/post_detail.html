@@ -1,0 +1,15 @@
+
+{% extends 'blog/base.html' %}
+{% block title %}{{ post.title }} - My Blog{% endblock %}
+
+{% block content %}
+<article>
+  <h1>{{ post.title }}</h1>
+  <small>{{ post.created_at }}</small>
+  {% if post.image %}
+    <div><img src="{{ post.image.url }}" alt="{{ post.title }}" style="max-width:600px"></div>
+  {% endif %}
+  <div>{{ post.content|linebreaks }}</div>
+</article>
+{% endblock %}
+
